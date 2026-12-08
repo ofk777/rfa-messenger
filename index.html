@@ -2,196 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RFA Messenger</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #05060b; color: #fff; display: flex; justify-content: center; height: 100dvh; overflow: hidden; }
-    .app { width: 100%; max-width: 480px; height: 100dvh; background: #0e1222; display: flex; flex-direction: column; border: 1px solid #2a3356; }
-    .header { background: #141829; padding: 12px 14px; border-bottom: 1px solid #2a3356; display: flex; justify-content: space-between; align-items: center; }
-    .title { color: #00e5ff; font-weight: 700; font-size: 14px; }
-    .sub { font-size: 11px; color: #8a94b8; }
-    .hdr-btns { display: flex; gap: 5px; }
-    .hdr-btn { background: #1f2642; border: 1px solid #3a4675; color: #fff; padding: 5px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-    .api-bar { background: #1a2038; padding: 10px; display: flex; gap: 6px; border-bottom: 1px solid #2a3356; }
-    .api-bar input { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #3a4675; background: #0b0d17; color: #fff; font-size: 12px; }
-    .api-bar button { background: #00ff88; color: #000; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
-    .chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .sys { align-self: center; background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3); color: #00e5ff; font-size: 12px; padding: 4px 12px; border-radius: 14px; text-align: center; }
-    .err { align-self: center; background: #4a151b; color: #ff8fa3; font-size: 12px; padding: 8px 12px; border-radius: 8px; border: 1px solid #ff4d4d; word-break: break-word; }
-    .row { display: flex; gap: 10px; max-width: 86%; }
-    .row.user { align-self: flex-end; flex-direction: row-reverse; }
-    .av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; border: 2px solid #fff; flex-shrink: 0; background: #141829; }
-    .bubble { padding: 10px 13px; border-radius: 15px; font-size: 14px; line-height: 1.45; background: #1b2138; border: 1px solid #2e385c; }
-    .row.user .bubble { background: #0077b6; border-color: #48cae4; }
-    .name { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
-    .row.user .name { text-align: right; color: #ffd166; }
-    .controls { background: #141829; padding: 10px; border-top: 1px solid #2a3356; display: flex; flex-direction: column; gap: 8px; }
-    .cont-btn { background: rgba(0,229,255,0.12); border: 1px dashed #00e5ff; color: #00e5ff; padding: 7px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .input-row { display: flex; gap: 8px; }
-    .input-row input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #2a3356; background: #0b0d17; color: #fff; outline: none; font-size: 14px; }
-    .send-btn { background: #00e5ff; color: #000; border: none; padding: 0 18px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #05060b; color: #fff; display: flex; justify-content: center; height: 100dvh; }
+    .app { width: 100%; max-width: 480px; background: #0e1222; display: flex; flex-direction: column; border: 1px solid #2a3356; }
+    .hdr { background: #141829; padding: 12px; border-bottom: 1px solid #2a3356; display: flex; justify-content: space-between; align-items: center; }
+    .chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sys { align-self: center; background: #12263a; color: #00e5ff; font-size: 12px; padding: 5px 12px; border-radius: 12px; text-align: center; }
+    .err { align-self: center; background: #4a151b; color: #ff8fa3; font-size: 12px; padding: 8px 12px; border-radius: 8px; }
+    .msg { padding: 10px 13px; border-radius: 14px; max-width: 82%; font-size: 14px; line-height: 1.4; background: #1b2138; border: 1px solid #2e385c; }
+    .msg.me { align-self: flex-end; background: #0077b6; border-color: #48cae4; }
+    .sender { font-size: 11px; font-weight: bold; margin-bottom: 3px; color: #00e5ff; }
+    .bar { background: #141829; padding: 10px; border-top: 1px solid #2a3356; display: flex; gap: 6px; }
+    input { flex: 1; padding: 10px; border-radius: 18px; border: 1px solid #2a3356; background: #0b0d17; color: #fff; outline: none; }
+    button { background: #00e5ff; color: #000; border: none; padding: 0 16px; border-radius: 18px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
 <div class="app">
-  <div class="header">
-    <div>
-      <div class="title">RFA ENDLESS CHATROOM</div>
-      <div class="sub">707, Jumin, Zen, Yoosung, Jaehee, V, Saeran, esyk</div>
-    </div>
-    <div class="hdr-btns">
-      <button type="button" class="hdr-btn" id="giftBtn" style="border-color:#ffd166;color:#ffd166;">Gift Link</button>
-      <button type="button" class="hdr-btn" id="newBtn">New</button>
-      <button type="button" class="hdr-btn" id="keyBtn">Key</button>
-    </div>
+  <div class="hdr">
+    <strong style="color:#00e5ff;">RFA ENDLESS CHATROOM</strong>
+    <button onclick="setKey()" style="padding:5px 10px;font-size:11px;border-radius:8px;">Set API Key</button>
   </div>
-
-  <div class="api-bar" id="apiBar">
-    <input type="text" id="keyInput" placeholder="Paste Gemini API Key (AIzaSy...) here" />
-    <button type="button" id="saveKeyBtn">Save & Start</button>
-  </div>
-
   <div class="chat" id="chat"></div>
-
-  <div class="controls">
-    <button type="button" class="cont-btn" id="contBtn">⚡ Let them keep talking (Continue Chat)</button>
-    <div class="input-row">
-      <input type="text" id="msgInput" placeholder="Message RFA as esyk..." />
-      <button type="button" class="send-btn" id="sendBtn">Send</button>
-    </div>
-  </div>
+  <form class="bar" onsubmit="sendMsg(event)">
+    <input id="inp" placeholder="Type as esyk..." autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
 </div>
 
 <script>
-  const PROMPT = "You are simulating an endless Mystic Messenger RFA group chatroom in English. The user is 'esyk'. Address her as 'esyk'. Facts about esyk (bring up subtly/naturally over time, never all at once): dentist, birthday July 9th, favorite character 707, loves books, stars, cats (Jumin compares to Elizabeth 3rd), wine and cigarettes, huge Taylor Swift fan since childhood knowing every lyric, boyfriend is 'öfk', and in real life esyk and öfk cosplayed as 707 together while eating chips and drinking Dr. Pepper. Keep everyone in character (707, Jumin, Zen, Yoosung, Jaehee, V, Saeran). Casual slang and mild-to-moderate English swearing like wtf, shut up, bullshit, damn allowed. Return ONLY a JSON array of 3 to 4 messages: [{\"sender\":\"707\",\"text\":\"...\"}]";
+const SYSTEM = "You are simulating an endless Mystic Messenger RFA group chatroom in English for user 'esyk'. Address her as 'esyk'. Facts about esyk (bring up subtly over time, never all at once): dentist, birthday July 9th, favorite character 707, loves books, stars, cats (Jumin compares to Elizabeth 3rd), wine and cigarettes, die-hard Taylor Swift fan knowing every lyric, boyfriend is 'öfk', and esyk + öfk cosplayed as 707 together while eating chips and drinking Dr. Pepper. Keep everyone in character (707, Jumin, Zen, Yoosung, Jaehee, V, Saeran). Casual slang and mild English swearing like wtf, shut up, damn allowed. Return ONLY a JSON array: [{\"sender\":\"707\",\"text\":\"...\"}]";
+let log = [];
 
-  let history = [];
-  try { history = JSON.parse(localStorage.getItem("rfa_msgs") || "[]"); } catch(e) {}
+function getKey() {
+  const p = new URLSearchParams(window.location.search).get("key");
+  if (p) { localStorage.setItem("rfa_k", p); return p; }
+  return localStorage.getItem("rfa_k");
+}
 
-  const chat = document.getElementById("chat");
-  const msgInput = document.getElementById("msgInput");
-  const keyInput = document.getElementById("keyInput");
-
-  function sys(t) {
-    const d = document.createElement("div");
-    d.className = "sys";
-    d.textContent = t;
-    chat.appendChild(d);
-    chat.scrollTop = chat.scrollHeight;
+function setKey() {
+  const k = prompt("Paste your Gemini API Key (AIzaSy...):");
+  if (k && k.trim()) {
+    localStorage.setItem("rfa_k", k.trim());
+    startChat();
   }
+}
 
-  function err(t) {
-    const d = document.createElement("div");
-    d.className = "err";
-    d.textContent = t;
-    chat.appendChild(d);
-    chat.scrollTop = chat.scrollHeight;
+function addLine(sender, text, isMe) {
+  const c = document.getElementById("chat");
+  const d = document.createElement("div");
+  d.className = "msg" + (isMe ? " me" : "");
+  d.innerHTML = `<div class="sender">${sender}</div><div>${text}</div>`;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  log.push(sender + ": " + text);
+}
+
+function addSys(text, isErr) {
+  const c = document.getElementById("chat");
+  const d = document.createElement("div");
+  d.className = isErr ? "err" : "sys";
+  d.textContent = text;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+async function askAI(note) {
+  const k = getKey();
+  if (!k) { addSys("Click 'Set API Key' at top right first!", true); return; }
+  addSys("RFA is typing...");
+  const typing = document.getElementById("chat").lastChild;
+  try {
+    const r = await fetch("https://googleapis.com" + k, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: "user", parts: [{ text: note + "\n" + log.slice(-10).join("\n") }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    typing.remove();
+    const data = await r.json();
+    if (data.error) { addSys("API Error: " + data.error.message, true); return; }
+    const arr = JSON.parse(data.candidates[0].content.parts[0].text.replace(/```json|```/g, ""));
+    for (const m of arr) {
+      await new Promise(ok => setTimeout(ok, 700));
+      addLine(m.sender || "707", m.text, false);
+    }
+  } catch (e) {
+    typing.remove();
+    addSys("Error: " + e.message, true);
   }
+}
 
-  function addMsg(sender, text, isUser, save = true) {
-    const colors = { "707":"#ff6b6b", "Jumin":"#c77dff", "Zen":"#ffffff", "Yoosung":"#80ed99", "Jaehee":"#f4a261", "V":"#4cc9f0", "Saeran":"#ff8fa3" };
-    const col = isUser ? "#ffd166" : (colors[sender] || "#00e5ff");
-    const row = document.createElement("div");
-    row.className = "row" + (isUser ? " user" : "");
-    row.innerHTML = `<div class="av" style="border-color:${col};color:${col}">${sender.slice(0,3).toUpperCase()}</div><div><div class="name" style="color:${col}">${sender}</div><div class="bubble">${String(text).replace(/</g,"&lt;")}</div></div>`;
-    chat.appendChild(row);
-    if (save) {
-      history.push({ sender, text });
-      if (history.length > 60) history = history.slice(-60);
-      localStorage.setItem("rfa_msgs", JSON.stringify(history));
-    }
-    chat.scrollTop = chat.scrollHeight;
-  }
+function sendMsg(e) {
+  e.preventDefault();
+  const inp = document.getElementById("inp");
+  const v = inp.value.trim();
+  if (!v) return;
+  inp.value = "";
+  addLine("esyk", v, true);
+  askAI("Respond to esyk as RFA members.");
+}
 
-  async function talk(instruction) {
-    const key = localStorage.getItem("rfa_key");
-    if (!key) {
-      err("Please paste your API key in the green bar at the top and click Save & Start!");
-      return;
-    }
+function startChat() {
+  document.getElementById("chat").innerHTML = "";
+  addSys("esyk has entered the chatroom.");
+  askAI("esyk just logged in! Greet her casually.");
+}
 
-    const typing = document.createElement("div");
-    typing.className = "sys";
-    typing.textContent = "RFA members are typing...";
-    chat.appendChild(typing);
-    chat.scrollTop = chat.scrollHeight;
-
-    try {
-      const logText = history.slice(-14).map(m => `${m.sender}: ${m.text}`).join("\n");
-      const res = await fetch(`https://googleapis.com{encodeURIComponent(key)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: instruction + "\nRecent chat:\n" + logText }] }],
-          safetySettings: [
-            { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-            { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-            { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-            { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-          ],
-          generationConfig: { temperature: 0.95, responseMimeType: "application/json" }
-        })
-      });
-
-      typing.remove();
-      const data = await res.json();
-      if (!res.ok || data.error) {
-        err("API Error: " + (data.error ? data.error.message : res.status));
-        return;
-      }
-
-      const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/gi, "").trim();
-      const replies = JSON.parse(raw);
-      for (const r of replies) {
-        await new Promise(ok => setTimeout(ok, 850));
-        addMsg(r.sender || "707", r.text, false);
-      }
-    } catch (e) {
-      typing.remove();
-      err("Connection Error: " + e.message);
-    }
-  }
-
-  function handleSend() {
-    const t = msgInput.value.trim();
-    if (!t) return;
-    msgInput.value = "";
-    addMsg("esyk", t, true);
-    talk("Respond naturally to esyk's message as RFA members.");
-  }
-
-  document.getElementById("sendBtn").onclick = handleSend;
-  msgInput.onkeydown = function(e) {
-    if (e.key === "Enter" || e.keyCode === 13) {
-      e.preventDefault();
-      handleSend();
-    }
-  };
-
-  document.getElementById("contBtn").onclick = function() {
-    talk("Continue the RFA group banter!");
-  };
-
-  document.getElementById("saveKeyBtn").onclick = function() {
-    const val = keyInput.value.trim();
-    if (!val) return alert("Paste your API key first!");
-    localStorage.setItem("rfa_key", val);
-    document.getElementById("apiBar").style.display = "none";
-    if (history.length === 0) {
-      sys("esyk has entered the chatroom.");
-      talk("esyk just logged in! Greet her casually.");
-    }
-  };
-
-  document.getElementById("keyBtn").onclick = function() {
-    localStorage.removeItem("rfa_key");
-    location.reload();
-  };
-
-  document.getElementById("newBtn").onclick = function() {
-    localStorage.removeItem("rfa_msgs");
-    history = [];
-    chat.innerHTML = "";
-    sys("esyk has entered the chatroom.");
+if (getKey()) startChat();
+else addSys("Click 'Set API Key' at top right to start!");
+</script>
+</body>
+</html>
