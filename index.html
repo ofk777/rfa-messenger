@@ -44,7 +44,7 @@ function getKey() {
 }
 
 function setKey() {
-  const k = prompt("Paste your Gemini API Key (AIzaSy...):");
+  const k = prompt("Paste your Gemini API Key:");
   if (k && k.trim()) {
     localStorage.setItem("rfa_k", k.trim());
     startChat();
@@ -76,9 +76,12 @@ async function askAI(note) {
   addSys("RFA is typing...");
   const typing = document.getElementById("chat").lastChild;
   try {
-    const r = await fetch("https://googleapis.com" + k, {
+    const r = await fetch("https://googleapis.com", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": k
+      },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: "user", parts: [{ text: note + "\n" + log.slice(-10).join("\n") }] }],
